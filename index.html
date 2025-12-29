@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        /* 样式：模拟长条形便签 */
+
+        body {
+
+            margin: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            height: 100vh;
+
+            background-color: transparent;
+
+            font-family: -apple-system, sans-serif;
+
+        }
+
+        #widget {
+
+            width: 95%;
+
+            height: 60px; /* 固定高度，长度随 Notion 块拉伸 */
+
+            background-color: #fff9db; /* 便签黄 */
+
+            border-left: 5px solid #fab005;
+
+            border-radius: 6px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 20px;
+
+            cursor: pointer;
+
+            box-sizing: border-box;
+
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+
+            transition: all 0.2s ease;
+
+            user-select: none;
+
+        }
+
+        #widget:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+        #widget:active { transform: scale(0.98); }
+
+        #text { font-size: 16px; color: #37352f; font-weight: 500; }
+
+        .icon { margin-right: 12px; font-size: 18px; }
+
+        /* 深色模式适配 */
+
+        @media (prefers-color-scheme: dark) {
+
+            #widget { background-color: #2f2f2f; border-left-color: #eb5757; }
+
+            #text { color: #efefef; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="widget" onclick="refresh()">
+
+        <span class="icon">✨</span>
+
+        <div id="text">点击开始今日挑战
+
+    
+
+    <script>
+
+        // 在这里修改你的任务库
+
+        const taskLibrary = [
+
+            "听写英语文章",
+
+            "健身拉伸👟",
+
+            "冥想 10 分钟 🧘",
+
+            "阅读图书📚",
+
+            "整理今天的收件箱 📥",
+
+            "打扫卫生🧹",
+
+            "绘画学习",
+
+        ];
+
+        let current = -1;
+
+        function refresh() {
+
+            let next;
+
+            do {
+
+                next = Math.floor(Math.random() * taskLibrary.length);
+
+            } while (next === current);
+
+            current = next;
+
+            document.getElementById('text').innerText = taskLibrary[next];
+
+        }
+
+    </script>
+
+</body>
+
+</html>
